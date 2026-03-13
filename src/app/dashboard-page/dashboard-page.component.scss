@@ -1,0 +1,75 @@
+main{
+    display: flex;
+    flex-direction: column;
+    gap: 1vh;
+}
+
+.header{
+    flex: 0 0 10%;
+    height: auto;
+    position: relative;
+    
+}
+.balance{
+    flex: 1 1 16%;
+    height: auto;
+    position: relative;
+    gap: 1%;
+}
+
+.chart{
+    flex: 1 0 72%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    gap: 1vh;
+}
+
+.header p{
+    font-size:x-large;
+}
+
+.balance-box{
+    background-color: whitesmoke;
+    flex:1;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    padding: 1vh;
+    gap: 1vh;
+}
+.balance-box h2, .balance-box h3, .compare-chart h3, .category-chart h3{
+    margin: 0;
+}
+.balance-box h2{
+    font-weight: normal;
+}
+
+
+.compare-chart, .transaction-chart{
+    display: flex;
+    position: relative;
+    align-items: center;
+    min-width: 100%;
+    height: auto;
+}
+.compare-chart{
+    flex: 1 0 40%;
+    background-color: whitesmoke;
+    flex-direction: column;
+}
+.transaction-chart{
+    flex: 1 0 60%;
+    gap: 1%;
+}
+.compare-chart, .category-chart{
+    padding: 2%;
+}
+.category-chart{
+    background-color: whitesmoke;
+    align-items: center;
+    position: relative;
+    flex:1;
+}

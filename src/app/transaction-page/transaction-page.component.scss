@@ -1,0 +1,107 @@
+main{
+    display: flex;
+    flex-direction: row;
+    gap: 1vw;
+    height: 100%;
+}
+//////////////////////////////
+.main-section, .filter-section{
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 100%;
+    gap: 1vh;
+}
+.main-section{
+    width: 80%;
+}
+
+.filter-section{
+    width: 20%;
+    background-color: whitesmoke;
+}
+
+//////////////////////////////
+.search-add-transaction{
+    background-color: whitesmoke;
+    display: flex;
+    height: auto;
+    width: 100%;
+    gap: 1vw;
+    justify-content: space-between;
+    align-items: center;
+}
+.edit-delete{
+    width: 100%;
+    display: flex;
+    flex-direction: row-reverse;
+    height: auto;
+    background-color: white;
+}
+.list-transaction
+{
+    width: 100%;
+}
+
+
+//////////////////////////////
+.input-text{
+    flex: 70%;
+    height: 6vh;
+}
+
+.icon-link{
+    align-items: center;
+    justify-content: center;
+    display: inline-flex;
+    padding: 1% 1%;
+    cursor: pointer;
+    border-left: 1px rgb(209, 208, 208) solid;
+}
+.icon-link:hover,
+.icon-link:active{
+    background-color:rgb(209, 208, 208);
+}
+table {
+  width: 100%;
+}
+.income-color{
+    color: green;
+}
+.expense-color{
+    color: red;
+}
+
+//////////////////////////////
+
+
+.search-add-transaction a,
+.search-add-transaction a:link,
+.search-add-transaction a:visited{
+    text-decoration: none;
+    border: solid 1px white;
+    background-color: #355691;
+    color: white;
+    padding: 1% 6%;
+    text-align: center;
+}
+
+.search-add-transaction a:hover,
+.search-add-transaction a:active{
+    border: solid 1px #355691;
+    background-color: white;
+    color: #355691;
+    cursor: pointer;
+}
+
+
+///////////////////////filter section
+.title-section{
+    background-color: rgb(209, 208, 208);
+}
+.date-range-field{
+    width: 100%;
+}
+.date-range-field input{
+    font-size: 13px;
+}

@@ -1,0 +1,87 @@
+main {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: row;
+}
+
+/////////////////////////////////////
+.sidebar {
+    background-color: #f0f4ef;
+    text-align: center;
+    position: fixed;
+    width: 15%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    left: 0;
+    top: 0;
+}
+
+.content {
+    margin-left: 15%;
+    //flex: 0 85%;
+    width: 85%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #d6e3ee;
+}
+
+////////////////////////////////////////////////////
+.title {
+    height: 10%;
+    //border: 1px solid black;
+}
+
+.userProfile {
+    //border: 1px solid yellow;
+    height: 30%;
+}
+
+.navigation {
+    //border: 1px solid red;
+    height: 58%;
+    border-top: gray 1px solid;
+    //border-bottom: gray 1px solid;
+    gap: 1%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+}
+
+.title,
+.userProfile{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.title p {
+    font-size: x-large;
+    color: cadetblue;
+}
+
+a:link,
+a:visited {
+    text-decoration: none;
+}
+
+.navigation a:link,
+.navigation a:visited {
+    border: solid 1px #355691;
+    border-radius: 8px;
+    background-color: white;
+    color: black;
+    padding: 7% 12%;
+    text-align: center;
+}
+
+.navigation a:hover,
+.navigation a:active {
+    border: white;
+    background-color: #355691;
+    color: white;
+}

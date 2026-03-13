@@ -1,0 +1,137 @@
+<main>
+    <div class="main-section">
+        <p class="section-title">All Transaction</p>
+        <div class="search-add-transaction">
+            <input class="input-text" type="text">
+            <a>Add Transaction</a>
+        </div>
+        <div class="edit-delete">
+            <a class="icon-link"><mat-icon fontIcon="edit"></mat-icon>Edit</a>
+            <a class="icon-link"><mat-icon fontIcon="delete"></mat-icon>Delete</a>
+        </div>
+        <div class="list-transaction">
+            <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+                <!-- Checkbox Column-->
+                <ng-container matColumnDef="select">
+                    <th mat-header-cell *matHeaderCellDef>
+                        <mat-checkbox (change)="$event ? toggleAllRows() : null"
+                            [checked]="selection.hasValue() && isAllSelected"
+                            [indeterminate]="selection.hasValue() && !isAllSelected()" [aria-label]="checkboxLabel()">
+                        </mat-checkbox>
+                    </th>
+                    <td mat-cell *matCellDef="let row">
+                        <mat-checkbox (click)="$event.stopPropagation()"
+                            (change)="$event ? selection.toggle(row) : null" [checked]="selection.isSelected(row)"
+                            [aria-label]="checkboxLabel(row)">
+                        </mat-checkbox>
+                    </td>
+                </ng-container>
+                <!--Category Column-->
+                <ng-container matColumnDef="category">
+                    <th mat-header-cell *matHeaderCellDef>Category</th>
+                    <td mat-cell *matCellDef="let transaction">{{transaction.category}}</td>
+                </ng-container>
+                <!--Date Column-->
+                <ng-container matColumnDef="transactionDate">
+                    <th mat-header-cell *matHeaderCellDef>Date</th>
+                    <td mat-cell *matCellDef="let transaction">{{transaction.transactionDate}}</td>
+                </ng-container>
+                <!--Account-->
+                <ng-container matColumnDef="account">
+                    <th mat-header-cell *matHeaderCellDef>Account</th>
+                    <td mat-cell *matCellDef="let transaction">{{transaction.account}}</td>
+                </ng-container>
+                <!--Amount-->
+                <ng-container matColumnDef="amount">
+                    <th mat-header-cell *matHeaderCellDef>Amount</th>
+                    <td mat-cell *matCellDef="let transaction" [ngClass]="{
+                        'income-color': transaction.type === 'income',
+                        'expense-color': transaction.type === 'expense'
+                    }">{{transaction.amount}}</td>
+                </ng-container>
+                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns;" (click)="selection.toggle(row)"></tr>
+            </table>
+        </div>
+    </div>
+    <div class="filter-section">
+        <div class="title-section">
+            <p>Filter</p>
+        </div>
+        <div class="date-range-filter">
+            <mat-form-field appearance="outline" class="date-range-field">
+                <mat-datepicker-toggle matIconSuffix [for]="datePicker"></mat-datepicker-toggle>
+                <mat-date-range-input [formGroup]="dateRange" [rangePicker]="datePicker">
+                    <input matStartDate formControlName="start" placeholder="Start Date">
+                    <input matEndDate formControlName="end" placeholder="End Date">
+                </mat-date-range-input>
+                <mat-date-range-picker #datePicker></mat-date-range-picker>
+                <!--Validation-->
+                @if(dateRange.get('start')?.hasError('matStartDateInvalid')){
+                <mat-error>Invalid start date</mat-error>
+                }
+                @if(dateRange.get('end')?.hasError('matEndDateInvalid')){
+                <mat-error>Invalid end date</mat-error>
+                }
+            </mat-form-field>
+        </div>
+        <form [formGroup]="tableFilter">
+            <div> <!--cashflow filter-->
+                <p>Cashflow</p>
+                <mat-checkbox formControlName="income">
+                    Income
+                </mat-checkbox>
+                <mat-checkbox formControlName="expense">
+                    Expense
+                </mat-checkbox>
+            </div>
+            <div> <!--category filter-->
+                <p>Category</p>
+                <mat-form-field class="category-class">
+                    <mat-label>Category</mat-label>
+                    <mat-chip-grid #chipGrid aria-label="Category selection">
+                        <mat-chip-row *ngFor="let category of selectedCategory.value" (removed)="removeCategory(category)">
+                            {{category}}
+                            <button matChipRemove [attr.aria-label]="'Remove' + category">
+                                <mat-icon>cancel</mat-icon>
+                            </button>
+                        </mat-chip-row>
+                    </mat-chip-grid>
+                    <input placeholder="New Category..." #categoryInput [formControl]="currentCategoryInput"
+                        [matChipInputFor]="chipGrid" [matAutocomplete]="auto"
+                        [matChipInputSeparatorKeyCodes]="separatorKeysCodes" (matChipInputTokenEnd)="addCategory($event)" />
+                    <mat-autocomplete #auto="matAutocomplete"
+                        (optionSelected)="selectedCategoryChip($event); categoryInput.value=''">
+                        <mat-option *ngFor="let category of filteredCategory$ | async" [value]="category">
+                            {{category}}
+                        </mat-option>
+                    </mat-autocomplete>
+                </mat-form-field>
+            </div>
+            <div> <!--account filter-->
+                <p>Account</p>
+                <mat-form-field class="account-class">
+                    <mat-label>Account</mat-label>
+                    <mat-chip-grid #chipGridAccount aria-label="Account selection">
+                        <mat-chip-row *ngFor="let account of selectedAccount.value" (removed)="removeAccount(account)">
+                            {{account}}
+                            <button matChipRemove [attr.aria-label]="'Remove' + account">
+                                <mat-icon>cancel</mat-icon>
+                            </button>
+                        </mat-chip-row>
+                    </mat-chip-grid>
+                    <input placeholder="New Account..." #accountInput [formControl]="currentAccountInput"
+                        [matChipInputFor]="chipGridAccount" [matAutocomplete]="autoAccount"
+                        [matChipInputSeparatorKeyCodes]="separatorKeysCodes" (matChipInputTokenEnd)="addAccount($event)" />
+                    <mat-autocomplete #autoAccount="matAutocomplete"
+                        (optionSelected)="selectedAccountChip($event); accountInput.value=''">
+                        <mat-option *ngFor="let account of filteredAccount$ | async" [value]="account">
+                            {{account}}
+                        </mat-option>
+                    </mat-autocomplete>
+                </mat-form-field>
+            </div>
+
+        </form>
+    </div>
+</main>
